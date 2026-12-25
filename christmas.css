@@ -1,0 +1,247 @@
+/* ==========================================================================
+   RGTT32 - Tema Natalizio DELUXE v6 (100% CSP-Safe, zero stili inline)
+   Novita' v6 (tarate sul tuo home.css reale):
+   - Footer: striscia tricolore (footer.custom-footer::before, alta 4px) portata
+     in primo piano (z-index: 5) + neve piena e morbida che scende subito sotto (top: 4px)
+   - Cappello di Babbo Natale su 32Bot: rimosso lo "stroke: white !important" ereditato
+     da home.css (#chat-widget-toggle svg), ingrandito (48x38px) e centrato sulla curva
+     in alto a sinistra del cerchio blu (lontano dal badge rosso "1")
+
+   Come usarlo:
+   - Copia questo file in rgtt32template/css/christmas.css (e usa ?v=6 in rgtt32_header_inclusion)
+   - Usa in abbinamento a christmas_deluxe_v5_js.txt in rgtt32template/js/christmas.js
+   ========================================================================== */
+
+:root {
+    --xmas-gold: #d4af37;
+    --xmas-gold-bright: #ffe699;
+    --xmas-gold-light: #f7e9b8;
+    --xmas-gold-glow: rgba(212, 175, 55, 0.55);
+    --xmas-red: #9b1c26;
+    --xmas-red-bright: #e63946;
+    --xmas-warm: #fff6d9;
+    --xmas-night: rgba(12, 20, 38, 0.86);
+}
+
+/* --- 1. CANVAS NEVICATA 3D + STELLA CADENTE + SLITTA ANIMATA CON 4 RENNE --- */
+#xmas-snow-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 9980;
+    transition: opacity 0.45s ease;
+}
+
+html.xmas-snow-paused #xmas-snow-canvas {
+    opacity: 0;
+}
+
+/* --- 2. MINI PANNELLO GLASSMORPHISM IN BASSO A SINISTRA (Countdown + Controlli) --- */
+#xmas-control-bar {
+    position: fixed;
+    left: 16px;
+    bottom: 16px;
+    z-index: 9985;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px 6px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(212, 175, 55, 0.55);
+    background: var(--xmas-night);
+    color: var(--xmas-gold-light);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    transition: opacity 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+    opacity: 0.9;
+}
+
+#xmas-control-bar:hover {
+    opacity: 1;
+    border-color: var(--xmas-gold-bright);
+}
+
+.xmas-countdown-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--xmas-gold-bright);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.xmas-ctrl-sep {
+    width: 1px;
+    height: 14px;
+    background: rgba(212, 175, 55, 0.35);
+}
+
+.xmas-ctrl-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    background: rgba(212, 175, 55, 0.14);
+    color: var(--xmas-warm);
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.15s ease, border-color 0.2s ease;
+}
+
+.xmas-ctrl-btn:hover,
+.xmas-ctrl-btn:focus-visible {
+    background: rgba(212, 175, 55, 0.28);
+    border-color: var(--xmas-gold-bright);
+    transform: translateY(-1px);
+    outline: none;
+}
+
+.xmas-ctrl-btn.is-off {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.22);
+    color: rgba(255, 255, 255, 0.65);
+}
+
+@media (max-width: 576px) {
+    #xmas-control-bar {
+        left: 10px;
+        bottom: 10px;
+        padding: 5px 8px;
+        gap: 6px;
+        font-size: 11px;
+    }
+    .xmas-countdown-badge,
+    .xmas-ctrl-sep {
+        display: none;
+    }
+}
+
+/* Sottile bagliore festivo sul bordo inferiore dell'header */
+html.xmas-active .custom-header {
+    box-shadow: 0 3px 20px rgba(212, 175, 55, 0.22);
+}
+
+/* --- 3. BRINA DORATA SU CARD E SEZIONI --- */
+html.xmas-active .custom-main .card,
+html.xmas-active .custom-main [class*="dn-card"] {
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+html.xmas-active .custom-main .card:hover,
+html.xmas-active .custom-main [class*="dn-card"]:hover {
+    border-color: rgba(212, 175, 55, 0.65);
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.16), 0 0 14px rgba(212, 175, 55, 0.22);
+}
+
+/* --- 4. FOOTER: TRICOLORE IN PRIMO PIANO (4px) + NEVE MORBIDA SUBITO SOTTO --- */
+html.xmas-active footer.custom-footer {
+    position: relative;
+}
+
+/* Mantiene la fascia tricolore di home.css sempre nitida e sopra la neve */
+html.xmas-active footer.custom-footer::before {
+    z-index: 5;
+}
+
+html.xmas-active .xmas-footer-snowcap {
+    position: absolute;
+    top: 4px; /* Inizia esattamente sotto i 4px della bandiera italiana */
+    left: 0;
+    width: 100%;
+    height: 26px;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 2;
+}
+
+html.xmas-active .xmas-footer-snowcap svg {
+    width: 100%;
+    height: 26px;
+    display: block;
+}
+
+html.xmas-active .xmas-snowcap-fill {
+    fill: rgba(248, 250, 255, 0.92);
+}
+
+html.xmas-active .xmas-snowcap-trim {
+    fill: none;
+    stroke: rgba(212, 175, 55, 0.55);
+    stroke-width: 1.5;
+}
+
+/* --- 5. PULSANTE TORNA SU FESTIVO --- */
+html.xmas-active body .back-to-top-btn {
+    border: 1px solid rgba(212, 175, 55, 0.75) !important;
+    box-shadow: 0 4px 16px rgba(212, 175, 55, 0.25) !important;
+}
+
+html.xmas-active body .back-to-top-btn:hover {
+    border-color: var(--xmas-gold-bright) !important;
+    box-shadow: 0 0 18px var(--xmas-gold-glow) !important;
+}
+
+/* --- 6. 32BOT SANTA EDITION (tarato sul tuo home.css) --- */
+html.xmas-active body #chat-widget-toggle {
+    overflow: visible !important;
+    box-shadow: 0 0 0 2px var(--xmas-gold), 0 8px 24px rgba(0, 0, 0, 0.35), 0 0 18px rgba(212, 175, 55, 0.4) !important;
+}
+
+/* Annulla "#chat-widget-toggle svg { stroke: white !important; fill: none !important; }" di home.css solo sul cappello */
+html.xmas-active body #chat-widget-toggle svg.xmas-santa-hat-svg {
+    position: absolute;
+    top: -13px;
+    left: -7px;
+    width: 48px;
+    height: 38px;
+    pointer-events: none;
+    transform: rotate(-27deg);
+    transform-origin: bottom center;
+    z-index: 6;
+    display: block;
+    stroke: none !important;
+    fill: none !important;
+    filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.35));
+}
+
+html.xmas-active body #chat-widget-toggle svg.xmas-santa-hat-svg .xmas-hat-red {
+    fill: var(--xmas-red-bright) !important;
+    stroke: none !important;
+}
+
+html.xmas-active body #chat-widget-toggle svg.xmas-santa-hat-svg .xmas-hat-shade {
+    fill: var(--xmas-red) !important;
+    stroke: none !important;
+}
+
+html.xmas-active body #chat-widget-toggle svg.xmas-santa-hat-svg .xmas-hat-fur {
+    fill: #ffffff !important;
+    stroke: none !important;
+}
+
+html.xmas-active body #chat-widget-toggle svg.xmas-santa-hat-svg .xmas-hat-fur-shadow {
+    fill: #e8eef5 !important;
+    stroke: none !important;
+}
+
+html.xmas-active body #chat-welcome-bubble {
+    border: 1px solid rgba(212, 175, 55, 0.75) !important;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22), 0 0 12px rgba(212, 175, 55, 0.25) !important;
+}
+
+html.xmas-active body #chat-widget-container .chat-header {
+    border-bottom: 2px solid var(--xmas-gold) !important;
+}
+
+html.xmas-active body #chat-widget-container .chat-avatar {
+    box-shadow: 0 0 0 2px var(--xmas-gold-bright) !important;
+}
